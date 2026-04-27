@@ -1,0 +1,194 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: "Arial Black", Impact, Haettenschweiler, "Segoe UI", sans-serif;
+  background: #000;
+  color: #fff;
+  overflow: hidden;
+}
+
+.banner-wrap {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  overflow: hidden;
+  border-bottom: 4px solid #ffd23f;
+  background: #ef233c;
+  z-index: 5;
+}
+
+.banner-track {
+  display: flex;
+  width: max-content;
+  gap: 2.5rem;
+  padding: 0.7rem 0;
+  white-space: nowrap;
+  animation: banner-scroll 14s linear infinite;
+}
+
+.banner-track span {
+  font-size: clamp(1.2rem, 2.6vw, 2rem);
+  color: #ffd23f;
+  letter-spacing: 0.08em;
+  text-shadow: 2px 2px 0 #1141d6;
+}
+
+.hero-image {
+  width: min(85vw, 660px);
+  max-height: 68vh;
+  object-fit: contain;
+  display: block;
+  background: transparent;
+  transform: translate3d(0, 0, 0) scale(1);
+  transition: transform 220ms ease-out;
+  will-change: transform;
+}
+
+.stage {
+  position: relative;
+  z-index: 6;
+  min-height: 100vh;
+  padding: 4.8rem 1rem 2rem;
+  display: grid;
+  place-items: center;
+  gap: 1.4rem;
+}
+
+.carrot-callout {
+  position: fixed;
+  left: 50%;
+  top: 50%;
+  margin: 0;
+  transform: translate(-50%, -50%) scale(0.4);
+  font-size: clamp(1.6rem, 6vw, 5rem);
+  line-height: 0.95;
+  text-align: center;
+  color: #ffd23f;
+  text-shadow: -3px 3px 0 #ef233c, 3px -3px 0 #1141d6, 0 0 24px rgba(255, 210, 63, 0.4);
+  letter-spacing: 0.04em;
+  opacity: 0;
+  z-index: 9;
+  pointer-events: none;
+}
+
+.party-btn {
+  position: relative;
+  z-index: 10;
+  cursor: pointer;
+  border: 4px solid #ffd23f;
+  border-radius: 999px;
+  padding: 0.95rem 2.1rem;
+  font-size: clamp(1rem, 2.5vw, 1.4rem);
+  font-weight: 900;
+  background: #1141d6;
+  color: #fff;
+  box-shadow: 0 8px 0 #ef233c, 0 12px 22px rgba(0, 0, 0, 0.35);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.party-btn:hover {
+  transform: translateY(-2px);
+}
+
+.party-btn:active {
+  transform: translateY(3px);
+  box-shadow: 0 4px 0 #ef233c, 0 7px 12px rgba(0, 0, 0, 0.28);
+}
+
+.carrot-container {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 4;
+  overflow: hidden;
+}
+
+.carrot {
+  position: absolute;
+  width: clamp(34px, 5.8vw, 74px);
+  height: auto;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  will-change: transform, opacity;
+  filter: drop-shadow(0 7px 8px rgba(0, 0, 0, 0.4));
+}
+
+@keyframes hero-pop {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  62% {
+    transform: translate3d(0, 0, 0) scale(1.35);
+  }
+  100% {
+    transform: translate3d(0, 0, 0) scale(0.84);
+  }
+}
+
+@keyframes hero-shake {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  15% {
+    transform: translate3d(-14px, -4px, 0) rotate(-2.2deg) scale(1);
+  }
+  30% {
+    transform: translate3d(12px, 6px, 0) rotate(2.8deg) scale(1);
+  }
+  45% {
+    transform: translate3d(-12px, 4px, 0) rotate(-2.8deg) scale(1);
+  }
+  60% {
+    transform: translate3d(14px, -4px, 0) rotate(2deg) scale(1);
+  }
+  80% {
+    transform: translate3d(-6px, 2px, 0) rotate(-1deg) scale(1);
+  }
+}
+
+.hero-pop {
+  animation: hero-pop 420ms ease forwards;
+}
+
+.hero-shake {
+  animation: hero-shake 500ms linear 4;
+}
+
+.carrot-callout.show {
+  animation: callout-pop 980ms ease-out forwards;
+}
+
+@keyframes callout-pop {
+  0% {
+    transform: translate(-50%, -50%) scale(0.3) rotate(-6deg);
+    opacity: 0;
+  }
+  30% {
+    transform: translate(-50%, -50%) scale(1.12) rotate(2deg);
+    opacity: 1;
+  }
+  72% {
+    transform: translate(-50%, -50%) scale(1) rotate(-1deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(0.88) rotate(1deg);
+    opacity: 0;
+  }
+}
+
+@keyframes banner-scroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
